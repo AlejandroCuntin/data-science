@@ -36,9 +36,9 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 - [x] Inspeccionar los tipos de datos (`df.info()`) para identificar qué columnas son texto (`object`) y cuáles son números.
 - [x] Contar cuántos datos vacíos (`NaN`) tiene cada columna con `df.isnull().sum()` (`Age: 177`, `Cabin: 687`, `Embarked: 2`).
 
-### Fase 2: Análisis Exploratorio Socioeconómico (EDA Visual)
-- [ ] **Gráfico 1 (*"Mujeres y niños primero"*):** Comparar el porcentaje de supervivencia por **Sexo (`Sex`)** y por **Clase del billete (`Pclass`: 1ª, 2ª y 3ª)**, y guardarlo en `reports/figures/01_supervivencia_sexo_clase.png`.
-- [ ] **Gráfico 2 (Distribución de Edades):** Ver cómo influyó la edad (`Age`) en sobrevivir y guardarlo en `reports/figures/02_distribucion_edad.png`.
+### Fase 2: Análisis Exploratorio Socioeconómico (EDA Visual) ✅
+- [x] **Gráfico 1 (*"Mujeres y niños primero"*):** Comparar el porcentaje de supervivencia por **Sexo (`Sex`)** y por **Clase del billete (`Pclass`: 1ª, 2ª y 3ª)**, y guardarlo en `reports/figures/01_supervivencia_sexo_clase.png`.
+- [x] **Gráfico 2 (Distribución de Edades):** Ver cómo influyó la edad (`Age`) en sobrevivir y guardarlo en `reports/figures/02_distribucion_edad.png`.
 
 ### Fase 3: Limpieza de Datos Faltantes (*Missing Data*)
 - [ ] **Eliminar columnas de ruido o con exceso de nulos:** Quitar `Cabin` (77% vacío), `PassengerId`, `Name` y `Ticket`.
@@ -84,9 +84,13 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 
 ## 2. Análisis Exploratorio Socioeconómico (EDA)
 
-> *(Pendiente de insertar gráficos tras la Fase 2:*
-> *`![Supervivencia por Sexo y Clase](reports/figures/01_supervivencia_sexo_clase.png)`*
-> *`![Distribución de Edad](reports/figures/02_distribucion_edad.png)`)*
+![Supervivencia por Sexo y Clase](reports/figures/01_supervivencia_sexo_clase.png)
+
+![Distribución de Edad](reports/figures/02_distribucion_edad.png)
+
+* **Supervivencia por Sexo:** Sobrevivió el **74.20%** de las mujeres frente a solo el **18.89%** de los hombres.
+* **Supervivencia por Clase (`Pclass`):** En **1ª Clase** se salvó el **62.96%**, en **2ª Clase** el **47.28%** y en **3ª Clase** solo el **24.24%**.
+* **Distribución de Edades:** Se observa un pico claro de supervivencia en niños pequeños (**0 a 10 años**), confirmando la regla histórica de *"mujeres y niños primero"*.
 
 ---
 
