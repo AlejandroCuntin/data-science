@@ -40,11 +40,11 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 - [x] **Gráfico 1 (*"Mujeres y niños primero"*):** Comparar el porcentaje de supervivencia por **Sexo (`Sex`)** y por **Clase del billete (`Pclass`: 1ª, 2ª y 3ª)**, y guardarlo en `reports/figures/01_supervivencia_sexo_clase.png`.
 - [x] **Gráfico 2 (Distribución de Edades):** Ver cómo influyó la edad (`Age`) en sobrevivir y guardarlo en `reports/figures/02_distribucion_edad.png`.
 
-### Fase 3: Limpieza de Datos Faltantes (*Missing Data*)
-- [ ] **Eliminar columnas de ruido o con exceso de nulos:** Quitar `Cabin` (77% vacío), `PassengerId`, `Name` y `Ticket`.
-- [ ] **Imputar la Edad (`Age`):** Rellenar los 177 huecos de edad usando la mediana de edad de cada clase (`Pclass`), ya que los pasajeros de 1ª clase eran de media más mayores que los de 3ª.
-- [ ] **Imputar el Puerto (`Embarked`):** Rellenar los 2 huecos vacíos con el puerto más frecuente (la moda: `"S"`).
-- [ ] Verificar con `df.isnull().sum()` que la tabla queda con **0 nulos**.
+### Fase 3: Limpieza de Datos Faltantes (*Missing Data*) ✅
+- [x] **Eliminar columnas de ruido o con exceso de nulos:** Quitar `Cabin` (77% vacío), `PassengerId`, `Name` y `Ticket`.
+- [x] **Imputar la Edad (`Age`):** Rellenar los 177 huecos de edad usando la mediana de edad de cada clase (`Pclass`: 37 años en 1ª, 29 en 2ª, 24 en 3ª).
+- [x] **Imputar el Puerto (`Embarked`):** Rellenar los 2 huecos vacíos con el puerto más frecuente (la moda: `"S"`).
+- [x] Verificar con `df.isnull().sum()` que la tabla queda con **0 nulos**.
 
 ### Fase 4: Ingeniería de Variables (*Feature Engineering*) y *Encoding*
 - [ ] Crear la variable **`FamilySize`** (`SibSp + Parch + 1`, sumando al propio pasajero).
