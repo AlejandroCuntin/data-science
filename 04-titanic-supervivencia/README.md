@@ -46,10 +46,10 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 - [x] **Imputar el Puerto (`Embarked`):** Rellenar los 2 huecos vacíos con el puerto más frecuente (la moda: `"S"`).
 - [x] Verificar con `df.isnull().sum()` que la tabla queda con **0 nulos**.
 
-### Fase 4: Ingeniería de Variables (*Feature Engineering*) y *Encoding*
-- [ ] Crear la variable **`FamilySize`** (`SibSp + Parch + 1`, sumando al propio pasajero).
-- [ ] Crear la variable **`ViajaSolo`** (`1` si `FamilySize == 1`, `0` si viaja acompañado).
-- [ ] Convertir el texto a números (*Encoding*):
+### Fase 4: Ingeniería de Variables (*Feature Engineering*) y *Encoding* ✅
+- [x] Crear la variable **`FamilySize`** (`SibSp + Parch + 1`, sumando al propio pasajero).
+- [x] Crear la variable **`ViajaSolo`** (`1` si `FamilySize == 1`, `0` si viaja acompañado: quienes viajaban acompañados sobrevivieron un `50.56%` frente a un `30.35%` de quienes viajaban solos).
+- [x] Convertir el texto a números (*Encoding*):
   * `Sex`: `"female" -> 1`, `"male" -> 0`.
   * `Embarked`: Convertir los puertos `"C"`, `"Q"`, `"S"` en columnas numéricas con `pd.get_dummies()`.
 
