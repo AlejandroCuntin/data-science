@@ -53,12 +53,12 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
   * `Sex`: `"female" -> 1`, `"male" -> 0`.
   * `Embarked`: Convertir los puertos `"C"`, `"Q"`, `"S"` en columnas numéricas con `pd.get_dummies()`.
 
-### Fase 5: Entrenamiento y Competición de Modelos
-- [ ] Separar `X` (variables predictoras) e `y` (`Survived`: `0` o `1`) y dividir en **80% Train / 20% Test** (`train_test_split`).
-- [ ] Aplicar `StandardScaler` para escalar las variables numéricas (`Age`, `Fare`, `FamilySize`).
-- [ ] Entrenar y optimizar con `RandomizedSearchCV` (`cv=5`):
-  * **Regresión Logística**
-  * **Random Forest**
+### Fase 5: Entrenamiento y Competición de Modelos ✅
+- [x] Separar `X` (variables predictoras) e `y` (`Survived`: `0` o `1`) y dividir en **80% Train / 20% Test** (`train_test_split`).
+- [x] Aplicar `StandardScaler` para escalar las variables numéricas (`Age`, `Fare`, `FamilySize`).
+- [x] Entrenar y optimizar con `RandomizedSearchCV` (`cv=5`):
+  * **Regresión Logística** (`CV Accuracy = 80.33%`, `C=0.1`)
+  * **Random Forest** (`CV Accuracy = 83.28%`, `n_estimators=100, max_depth=5, min_samples_split=5`)
 
 ### Fase 6: Evaluación Final, Matriz de Confusión y `Feature Importances`
 - [ ] Calcular `Accuracy` y `F1-Score` en el conjunto de Test y rellenar la tabla comparativa de este `README.md`.
@@ -100,8 +100,8 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 
 | Modelo | CV Accuracy (Train) | Accuracy (Test) | F1-Score (Test) | Mejores Hiperparámetros |
 |---|---|---|---|---|
-| **Regresión Logística** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
-| **Random Forest** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+| **Regresión Logística** | `80.33%` | *pendiente* | *pendiente* | `C=0.1` |
+| **Random Forest** | `83.28%` | *pendiente* | *pendiente* | `n_estimators=100, max_depth=5, min_samples_split=5` |
 
 ### Matriz de Confusión e Importancia de Variables
 
