@@ -33,9 +33,9 @@ flowchart LR
     D --> E["5. Evaluación Final"]
 ```
 
-1. **Datos y Limpieza:** [[DataFrame, Limpieza y Deflactar]] · [[pandas]] · [[NumPy]]
+1. **Datos y Limpieza:** [[DataFrame, Limpieza y Deflactar]] · [[Missing Data e Imputación]] · [[pandas]] · [[NumPy]]
 2. **Exploración Visual (EDA):** [[EDA y Pairplot]] · [[matplotlib y seaborn]]
-3. **Preparación para no hacer trampa:** [[Train-Test Split y Data Leakage]] · [[StandardScaler (Escalado)]]
+3. **Preparación para no hacer trampa:** [[Feature Engineering]] · [[Categorical Encoding (Binario y One-Hot)]] · [[Train-Test Split y Data Leakage]] · [[StandardScaler (Escalado)]]
 4. **Entrenamiento (El Motor):**
    * *¿Cómo aprende por dentro?* $\rightarrow$ [[Descenso del Gradiente]] · [[Learning Rate y Épocas]]
    * *¿Cómo evitamos que memorice?* $\rightarrow$ [[Overfitting vs Underfitting]] · [[Regularización (Parámetro C y Penalty)]]
@@ -53,6 +53,7 @@ flowchart LR
 | **01** | [[01-EDA Vivienda España]] | Análisis Exploratorio (EDA) | [[DataFrame, Limpieza y Deflactar]], `groupby()`, `merge()`, IPC y esfuerzo hipotecario. |
 | **02** | [[02-Clasificación Iris]] | Clasificación Multiclase (Supervisado) | [[EDA y Pairplot]], [[StandardScaler (Escalado)]], competición entre [[Regresión Logística]], [[Árbol de Decisión]], [[Random Forest]] y [[SVM (Support Vector Machine)]]. |
 | **03** | [[03-Regresión Lineal desde Cero]] | Regresión Lineal *Under the Hood* (Supervisado) | Programar [[Regresión Lineal]], [[MSE (Error Cuadrático Medio)]], [[Descenso del Gradiente]], [[R2 (Coeficiente de Determinación)]] y [[Programación Orientada a Objetos en ML (fit y predict)]] 100% con [[NumPy]]. |
+| **04** | [[04-Supervivencia del Titanic]] | Clasificación Binaria con Datos Reales (Supervisado) | [[Missing Data e Imputación]], [[Categorical Encoding (Binario y One-Hot)]], [[Feature Engineering]], competición [[Regresión Logística]] vs [[Random Forest]] y análisis con [[Feature Importances]]. |
 
 ---
 
