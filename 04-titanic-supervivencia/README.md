@@ -60,9 +60,9 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
   * **Regresión Logística** (`CV Accuracy = 80.33%`, `C=0.1`)
   * **Random Forest** (`CV Accuracy = 83.28%`, `n_estimators=100, max_depth=5, min_samples_split=5`)
 
-### Fase 6: Evaluación Final, Matriz de Confusión y `Feature Importances`
-- [ ] Calcular `Accuracy` y `F1-Score` en el conjunto de Test y rellenar la tabla comparativa de este `README.md`.
-- [ ] Dibujar la **Matriz de Confusión** y el gráfico de **Importancia de Variables (`feature_importances_`)** (`reports/figures/03_matriz_e_importancia.png`) para responder con datos: *¿Qué pesó más en el hundimiento del Titanic: el sexo, el dinero/clase del billete, la edad o la familia?*
+### Fase 6: Evaluación Final, Matriz de Confusión y `Feature Importances` ✅
+- [x] Calcular `Accuracy` y `F1-Score` en el conjunto de Test y rellenar la tabla comparativa de este `README.md`.
+- [x] Dibujar la **Matriz de Confusión** y el gráfico de **Importancia de Variables (`feature_importances_`)** (`reports/figures/03_matriz_e_importancia.png`) para responder con datos: *¿Qué pesó más en el hundimiento del Titanic: el sexo, el dinero/clase del billete, la edad o la familia?*
 
 ---
 
@@ -96,16 +96,24 @@ Sigue estos pasos dentro de `notebooks/01-titanic.ipynb`:
 
 ## 3. Resultados y Evaluación Final
 
-> *(Rellenar tras completar las Fases 5 y 6)*
-
 | Modelo | CV Accuracy (Train) | Accuracy (Test) | F1-Score (Test) | Mejores Hiperparámetros |
 |---|---|---|---|---|
-| **Regresión Logística** | `80.33%` | *pendiente* | *pendiente* | `C=0.1` |
-| **Random Forest** | `83.28%` | *pendiente* | *pendiente* | `n_estimators=100, max_depth=5, min_samples_split=5` |
+| **Regresión Logística** | `80.33%` | `81.01%` | `0.7606` | `C=0.1` |
+| **Random Forest** | `83.28%` | **`81.56%`** | `0.7591` | `n_estimators=100, max_depth=5, min_samples_split=5` |
 
 ### Matriz de Confusión e Importancia de Variables
 
-> *(Pendiente de insertar gráfico tras la Fase 6: `![Matriz e Importancia](reports/figures/03_matriz_e_importancia.png)`)*
+![Matriz e Importancia](reports/figures/03_matriz_e_importancia.png)
+
+#### ¿Qué pesó más en la supervivencia según el Random Forest?
+
+1. **`Sex` (`44.44%`):** El factor más determinante con diferencia (*"mujeres y niños primero"*).
+2. **Nivel socioeconómico — `Fare` (`16.19%`) + `Pclass` (`13.30%`) = `29.49%`:** El precio del billete y la clase del camarote representaron casi un tercio de la decisión del modelo.
+3. **`Age` (`10.99%`):** Clave para identificar la mayor prioridad de los niños pequeños.
+4. **Estructura familiar — `FamilySize` (`6.09%`), `SibSp` (`3.07%`), `Parch` (`2.15%`), `ViajaSolo` (`1.07%`):** Nuestra variable creada mediante *Feature Engineering* (`FamilySize`) ocupó el **5.º puesto**, superando a las variables originales por separado y capturando la relación no lineal entre tamaño familiar y supervivencia.
+5. **Puerto de embarque — `Embarked_S` (`2.04%`), `Embarked_Q` (`0.67%`):** Impacto residual.
+
+> **Conclusión clave:** Entre **Sexo**, **nivel socioeconómico (`Fare` + `Pclass`)** y **Edad** se concentra el **84.92%** del peso predictivo del modelo. Además, el rendimiento muy cercano entre Train CV (`83.28%`) y Test (`81.56%`) confirma que limitar `max_depth=5` evitó el *overfitting* y permitió generalizar bien sobre pasajeros nunca vistos.
 
 ---
 
