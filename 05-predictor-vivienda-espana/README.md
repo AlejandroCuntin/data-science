@@ -33,10 +33,10 @@ Los precios de vivienda no siguen una campana simétrica: la mayoría están ent
 
 Sigue estos pasos dentro de `notebooks/01-vivienda-espana.ipynb`:
 
-### Fase 1: Descargar el Dataset de Viviendas en España y hacer la "Autopsia Inicial"
-- [ ] Descargar el CSV de viviendas reales en España (Idealista — Madrid) en `data/` y cargarlo con `pandas`.
-- [ ] Inspeccionar filas, columnas, tipos de datos (`df.info()`) y valores nulos (`df.isnull().sum()`).
-- [ ] Revisar estadísticas descriptivas (`df.describe()`) del precio (`€`), metros cuadrados (`m²`), habitaciones y baños para detectar posibles *outliers* o datos absurdos.
+### Fase 1: Descargar el Dataset de Viviendas en España y hacer la "Autopsia Inicial" ✅
+- [x] Descargar el CSV de viviendas reales en España (`data/houses_Madrid.csv`, **21.742 viviendas × 58 columnas**) y cargarlo con `pandas`.
+- [x] Inspeccionar filas, columnas, tipos de datos (`df.info()`) y valores nulos (`df.isnull().sum()`), detectando **10 columnas 100% vacías** y columnas con *Data Leakage* (`buy_price_by_area`, `rent_price`).
+- [x] Revisar estadísticas descriptivas (`df.describe().T`): `buy_price` entre `36.000 €` y `8.800.000 €` (mediana `375.000 €`, media `653.736 €`), `sq_mt_built` (mediana `100 m²`) y errores reales como `built_year = 8170`.
 
 ### Fase 2: Análisis Exploratorio Visual (EDA) y Relevancia de Variables
 - [ ] **Gráfico 1 (Distribución del Precio):** Histograma del precio en `€` vs `log(Precio)` para comprobar la asimetría (`reports/figures/01_distribucion_precio.png`).
@@ -68,7 +68,13 @@ Sigue estos pasos dentro de `notebooks/01-vivienda-espana.ipynb`:
 
 ## 1. Dataset y Variables Principales
 
-> *(Se completará en la Fase 1 al descargar y auditar el CSV de viviendas en España)*
+* **Fuente:** `houses_Madrid.csv` — **21.742 viviendas en venta en Madrid** con **58 columnas** originales (anuncios reales de Idealista).
+* **Variable objetivo (`y`):** `buy_price` (precio de venta en `€`). Mediana = **`375.000 €`** | Media = **`653.736 €`** | Rango = `36.000 € – 8.800.000 €` *(fuerte asimetría a la derecha)*.
+* **Hallazgos críticos de la autopsia inicial:**
+  * **10 columnas 100% vacías (`21.742` nulos):** `latitude`, `longitude`, `portal`, `door`, `rent_price_by_area`, `are_pets_allowed`, `is_furnished`, `is_kitchen_equipped`, `has_private_parking`, `has_public_parking` → se eliminarán.
+  * **Trampas de *Data Leakage*:** `buy_price_by_area` (`€/m²`, calculada directamente desde `buy_price`) y `rent_price` (corrupta con valores negativos de `-34 M` y derivada del precio) → **prohibido usarlas en `X`**.
+  * **Errores de registro / *outliers* reales:** `built_year` con máximo en el año `8170`, `n_rooms` hasta `24` y `n_bathrooms` hasta `16`.
+  * **Variables predictoras clave:** `sq_mt_built` (126 nulos), `n_rooms`, `n_bathrooms` (16 nulos), `neighborhood_id` / `subtitle` (ubicación en Madrid, 0 nulos), `house_type_id`, `floor`, `has_lift`, `has_parking`, `has_terrace`, `has_pool`, `has_ac`, `is_exterior`, `is_renewal_needed`, `is_new_development`, `energy_certificate`, etc.
 
 ---
 
