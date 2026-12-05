@@ -1,0 +1,120 @@
+# Predictor de Precios de Viviendas en España · Regresión Tabular y *Feature Selection*
+
+Proyecto de **regresión supervisada** para predecir el **precio de venta real (`€`)** de viviendas en España a partir de sus características físicas (superficie en m², habitaciones, baños, planta, ascensor, garaje, terraza…) y su **ubicación** (barrio / distrito).
+
+Conecta directamente con el [Proyecto 01 (EDA Vivienda España)](../01-eda-vivienda-espana/): allí analizamos el esfuerzo hipotecario a nivel macroeconómico; aquí bajamos al terreno real construyendo un **tasador automático con Machine Learning**.
+
+---
+
+## 🎯 ¿Qué vamos a aprender aquí que NO tenían los proyectos anteriores?
+
+En el **Proyecto 03** programamos una Regresión Lineal desde cero con **1 sola variable** (`Años de experiencia -> Salario`), y en los **Proyectos 02 y 04** resolvimos problemas de **clasificación** (etiquetas). Ahora damos el salto a la **regresión tabular del mundo real** con decenas de variables:
+
+### 1. Métricas de Error en Dinero Real (`MAE`, `RMSE` y `R²`)
+En clasificación medíamos `Accuracy` y `F1-Score`. Aquí no tiene sentido preguntar si acertaste al céntimo exacto si una casa vale `342.500 €`:
+* **Qué aprenderemos:** Medir cuánto se equivoca el modelo en euros reales con **MAE** (*Error Absoluto Medio*, ej. *"falla ±28.000 € de media"*), **RMSE** (castiga mucho más los fallos gordos en pisos de lujo) y **$R^2$** (qué porcentaje de la variación del precio explica el modelo).
+
+### 2. Selección de Características (*Feature Selection*) y Regularización (`Lasso L1` vs `Ridge L2`)
+Cuando tienes muchas columnas (baños, m², garaje, piscina, trastero, orientación, planta, distrito…), algunas disparan el precio y otras son puro ruido.
+* **Qué aprenderemos:**
+  * Usar mapas de correlación y **Regularización Lasso (`L1`)**, capaz de **apagar automáticamente a `0` el peso de las variables irrelevantes**.
+  * Comparar **Ridge (`L2`)** vs **Lasso (`L1`)** y validar con `Feature Importances` qué pesa de verdad (ubicación, m², baños…) frente a detalles secundarios.
+
+### 3. Precios Asimétricos (*Log-Transform*) y *Outliers*
+Los precios de vivienda no siguen una campana simétrica: la mayoría están entre `150.000 €` y `500.000 €`, pero unos pocos áticos de lujo de `3.000.000 €` arrastran y distorsionan a los modelos lineales.
+* **Qué aprenderemos:** Detectar y tratar *outliers* reales (errores de carga, viviendas extremas) y comprobar cómo predecir `log(Precio)` y revertirlo con `exp()` estabiliza el error.
+
+### 4. Modelos de Regresión No Lineales (*Random Forest* y *Gradient Boosting*)
+* **Qué aprenderemos:** Ir más allá de la Regresión Lineal entrenando `RandomForestRegressor` y estrenando **`GradientBoostingRegressor`** (árboles que corrigen secuencialmente los errores del árbol anterior), el rey de los datos tabulares.
+
+---
+
+## 📋 Plan de Trabajo (Hoja de ruta en 6 Fases para hacer por mi cuenta)
+
+Sigue estos pasos dentro de `notebooks/01-vivienda-espana.ipynb`:
+
+### Fase 1: Descargar el Dataset de Viviendas en España y hacer la "Autopsia Inicial"
+- [ ] Descargar el CSV de viviendas reales en España (Idealista — Madrid) en `data/` y cargarlo con `pandas`.
+- [ ] Inspeccionar filas, columnas, tipos de datos (`df.info()`) y valores nulos (`df.isnull().sum()`).
+- [ ] Revisar estadísticas descriptivas (`df.describe()`) del precio (`€`), metros cuadrados (`m²`), habitaciones y baños para detectar posibles *outliers* o datos absurdos.
+
+### Fase 2: Análisis Exploratorio Visual (EDA) y Relevancia de Variables
+- [ ] **Gráfico 1 (Distribución del Precio):** Histograma del precio en `€` vs `log(Precio)` para comprobar la asimetría (`reports/figures/01_distribucion_precio.png`).
+- [ ] **Gráfico 2 (Ubicación y Correlaciones):** Comparar el precio mediano por **distrito/barrio** y pintar una matriz de correlación (`heatmap`) entre variables numéricas (`reports/figures/02_correlacion_y_barrios.png`).
+- [ ] Analizar visualmente relaciones clave (ej. `m² vs Precio`, `baños vs Precio`).
+
+### Fase 3: Limpieza, Gestión de *Outliers*, *Feature Engineering* y *Encoding*
+- [ ] Limpiar columnas con exceso de nulos o irrelevantes, e imputar los huecos restantes con criterio.
+- [ ] Filtrar *outliers* extremos (p. ej. precios o superficies incoherentes) documentando cuántas filas se descartan y por qué.
+- [ ] Crear variables derivadas útiles (ej. `m2_por_habitacion`, `ratio_banos_habitacion` o indicadores de extras) **sin cometer *Data Leakage*** (nunca usar el precio para crear columnas predictoras).
+- [ ] Codificar las variables categóricas (distrito/barrio, tipo de vivienda) con *One-Hot Encoding* (`pd.get_dummies`).
+
+### Fase 4: Selección de Características (*Feature Selection*) y *Baseline* Lineal
+- [ ] Dividir en **80% Train / 20% Test** (`train_test_split`) y aplicar `StandardScaler` ajustado solo en Train.
+- [ ] Entrenar un *baseline* con **`LinearRegression`**, **`Ridge` (L2)** y **`Lasso` (L1)**.
+- [ ] Inspeccionar los coeficientes de **Lasso** para ver qué variables apaga a `0` y cuáles tienen mayor impacto positivo/negativo en el precio.
+
+### Fase 5: Competición de Modelos No Lineales y Optimización
+- [ ] Entrenar y optimizar con `RandomizedSearchCV` (`cv=5`, métrica `neg_root_mean_squared_error`):
+  * **`RandomForestRegressor`**
+  * **`GradientBoostingRegressor`**
+- [ ] Comprobar si predecir `log(Precio)` mejora el `RMSE` y el `MAE` en euros reales frente a predecir el precio en bruto.
+
+### Fase 6: Evaluación Final en Test, Análisis de Errores y `Feature Importances`
+- [ ] Evaluar todos los modelos en el conjunto de **Test** (`RMSE`, `MAE` en € y `R²`) y rellenar la tabla comparativa de este `README.md`.
+- [ ] Dibujar **Precio Real vs Precio Predicho** y el gráfico de **`Feature Importances`** (`reports/figures/03_prediccion_e_importancia.png`) para responder con datos: *¿Qué variables disparan realmente el precio de una vivienda en España y cuáles no importan?*
+
+---
+
+## 1. Dataset y Variables Principales
+
+> *(Se completará en la Fase 1 al descargar y auditar el CSV de viviendas en España)*
+
+---
+
+## 2. Análisis Exploratorio (EDA)
+
+> *(Pendiente de insertar gráficos tras la Fase 2)*
+
+---
+
+## 3. Resultados y Evaluación Final
+
+> *(Rellenar tras completar las Fases 4, 5 y 6)*
+
+| Modelo | CV RMSE (Train) | RMSE (Test) | MAE (Test) | $R^2$ (Test) |
+|---|---|---|---|---|
+| **Regresión Lineal (*Baseline*)** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+| **Ridge (L2)** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+| **Lasso (L1 · Feature Selection)** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+| **Random Forest Regressor** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+| **Gradient Boosting Regressor** | *pendiente* | *pendiente* | *pendiente* | *pendiente* |
+
+---
+
+## 4. Estructura del proyecto
+
+```text
+05-predictor-vivienda-espana/
+├── data/                                     # Dataset CSV de viviendas reales en España
+├── notebooks/
+│   └── 01-vivienda-espana.ipynb              # EDA, Feature Selection y modelos de regresión
+├── reports/
+│   └── figures/                              # Gráficos de distribución, barrios, errores e importancia
+└── README.md
+```
+
+---
+
+## 5. Requisitos e Instalación
+
+```bash
+# 1. Activar entorno virtual (desde la raíz del repositorio)
+.venv\Scripts\activate
+
+# 2. Instalar librerías necesarias
+pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+
+# 3. Abrir el notebook
+jupyter notebook notebooks/01-vivienda-espana.ipynb
+```
