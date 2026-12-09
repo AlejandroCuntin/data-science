@@ -38,10 +38,10 @@ Sigue estos pasos dentro de `notebooks/01-vivienda-espana.ipynb`:
 - [x] Inspeccionar filas, columnas, tipos de datos (`df.info()`) y valores nulos (`df.isnull().sum()`), detectando **10 columnas 100% vacías** y columnas con *Data Leakage* (`buy_price_by_area`, `rent_price`).
 - [x] Revisar estadísticas descriptivas (`df.describe().T`): `buy_price` entre `36.000 €` y `8.800.000 €` (mediana `375.000 €`, media `653.736 €`), `sq_mt_built` (mediana `100 m²`) y errores reales como `built_year = 8170`.
 
-### Fase 2: Análisis Exploratorio Visual (EDA) y Relevancia de Variables
-- [ ] **Gráfico 1 (Distribución del Precio):** Histograma del precio en `€` vs `log(Precio)` para comprobar la asimetría (`reports/figures/01_distribucion_precio.png`).
-- [ ] **Gráfico 2 (Ubicación y Correlaciones):** Comparar el precio mediano por **distrito/barrio** y pintar una matriz de correlación (`heatmap`) entre variables numéricas (`reports/figures/02_correlacion_y_barrios.png`).
-- [ ] Analizar visualmente relaciones clave (ej. `m² vs Precio`, `baños vs Precio`).
+### Fase 2: Análisis Exploratorio Visual (EDA) y Relevancia de Variables ✅
+- [x] **Gráfico 1 (Distribución del Precio):** Histograma del precio en `€` vs `log(Precio)` para comprobar la asimetría (`reports/figures/01_distribucion_precio.png`).
+- [x] **Gráfico 2 (Ubicación y Correlaciones):** Comparar el precio mediano por **distrito de Madrid** y pintar una matriz de correlación (`heatmap`) entre variables numéricas (`reports/figures/02_correlacion_y_barrios.png`).
+- [x] Analizar visualmente relaciones clave (`sq_mt_built`, `n_bathrooms`, `n_rooms`, `distrito`).
 
 ### Fase 3: Limpieza, Gestión de *Outliers*, *Feature Engineering* y *Encoding*
 - [ ] Limpiar columnas con exceso de nulos o irrelevantes, e imputar los huecos restantes con criterio.
@@ -80,7 +80,14 @@ Sigue estos pasos dentro de `notebooks/01-vivienda-espana.ipynb`:
 
 ## 2. Análisis Exploratorio (EDA)
 
-> *(Pendiente de insertar gráficos tras la Fase 2)*
+![Distribución del Precio vs Log-Precio](reports/figures/01_distribucion_precio.png)
+
+![Precio Mediano por Distrito y Correlaciones](reports/figures/02_correlacion_y_barrios.png)
+
+* **Asimetría del precio:** El precio en bruto presenta una fuerte cola hacia la derecha (pisos de lujo hasta `8.8 M€`), mientras que `log(buy_price)` produce una distribución mucho más simétrica y estable para modelar.
+* **Brecha territorial en Madrid (casi 7x):**
+  * **Top 5 distritos más caros (mediana):** Moncloa (`929.000 €`), Chamartín (`820.000 €`), Salamanca (`797.000 €`), Chamberí (`710.000 €`) y Hortaleza (`629.000 €`).
+  * **Top 5 distritos más baratos (mediana):** Puente de Vallecas (`136.750 €`), Villaverde (`146.000 €`), Usera (`160.000 €`), Carabanchel (`165.000 €`) y Latina (`175.000 €`).
 
 ---
 
